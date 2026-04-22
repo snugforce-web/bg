@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max App Test</title>
+    <!-- Подключаем стили для красоты -->
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: var(--bg_color, #fff);
+            color: var(--text_color, #000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+    <!-- Подключаем SDK Max -->
+    <script src="https://st.max.ru/js/max-web-app.js"></script>
+</head>
+<body>
+
+    <h1>Привет, MAX!</h1>
+    <p id="status">Загрузка...</p>
+    <button id="btn_close">Закрыть приложение</button>
+
+    <script>
+        // Объект window.WebApp доступен сразу после загрузки скрипта
+        const webApp = window.WebApp;
+
+        // Пример использования: получаем имя пользователя
+        const user = webApp.initDataUnsafe?.user;
+        const statusEl = document.getElementById('status');
+        
+        if (user) {
+            statusEl.innerText = `Привет, ${user.first_name}! Твой ID: ${user.id}`;
+        } else {
+            statusEl.innerText = "Запущено вне мессенджера (нет данных пользователя)";
+        }
+
+        // Настраиваем цвета под тему пользователя
+        // В реальном приложении лучше использовать CSS variables из SDK
+        webApp.setHeaderColor('secondary_bg_color'); 
+
+        // Обработка кнопки закрытия
+        document.getElementById('btn_close').addEventListener('click', () => {
+            webApp.close();
+        });
+
+        // Сообщаем мессенджеру, что приложение готово
+        webApp.ready();
+    </script>
+</body>
+</html>
